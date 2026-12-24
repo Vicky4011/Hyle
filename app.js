@@ -575,7 +575,7 @@ let scrollRaf = null;
 let lastScrollY = window.scrollY;
 let headerOffset = 0;
 
-function updateHeaderScroll() {
+function updateHeaderScroll(isResize = false) {
   const header = $('.site-header');
   if (!header) return;
   const doc = document.documentElement;
@@ -587,9 +587,9 @@ function updateHeaderScroll() {
 
   if (header.classList.contains('menu-open') || y <= 16) {
     headerOffset = 0;
-  } else if (maxScroll > h && y >= maxScroll - 24 && delta >= 0) {
+  } else if (maxScroll > h && y >= maxScroll - 32) {
     headerOffset = -h;
-  } else if (Math.abs(delta) > 0.5) {
+  } else if (!isResize && Math.abs(delta) > 0.5) {
     headerOffset = Math.max(-h, Math.min(0, headerOffset - delta * 0.65));
   }
 
@@ -626,11 +626,11 @@ function updateHeaderScroll() {
   }
 }
 
-function scheduleScrollUpdate() {
+function scheduleScrollUpdate(isResize = false) {
   if (scrollRaf) return;
   scrollRaf = requestAnimationFrame(() => {
     scrollRaf = null;
-    updateHeaderScroll();
+    updateHeaderScroll(isResize);
   });
 }
 
@@ -665,8 +665,8 @@ function render() {
 
 addEventListener('popstate', render);
 addEventListener('hashchange', render);
-addEventListener('scroll', scheduleScrollUpdate, { passive: true });
-addEventListener('resize', scheduleScrollUpdate, { passive: true });
+addEventListener('scroll', () => scheduleScrollUpdate(false), { passive: true });
+addEventListener('resize', () => scheduleScrollUpdate(true), { passive: true });
 
 /* ===== Global Interactions ===== */
 $('.burger')?.addEventListener('click', () => {
