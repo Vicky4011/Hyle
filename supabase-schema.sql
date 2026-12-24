@@ -120,6 +120,18 @@ create policy "Admins can delete newsletter subscribers"
   to authenticated
   using (true);
 
+-- 5. Explicit table grants for Supabase API roles (anon & authenticated)
+grant usage on schema public to anon, authenticated;
+
+grant select on public.site_settings to anon, authenticated;
+grant insert, update on public.site_settings to authenticated;
+
+grant insert on public.contact_messages to anon, authenticated;
+grant select, delete on public.contact_messages to authenticated;
+
+grant insert on public.newsletter_subscribers to anon, authenticated;
+grant select, delete on public.newsletter_subscribers to authenticated;
+
 -- 4. Public storage bucket for uploaded logos, mascot & game artwork
 insert into storage.buckets (id, name, public)
 values ('site-assets', 'site-assets', true)
