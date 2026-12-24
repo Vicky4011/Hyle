@@ -578,14 +578,18 @@ let headerOffset = 0;
 function updateHeaderScroll() {
   const header = $('.site-header');
   if (!header) return;
-  const y = Math.max(0, window.scrollY);
+  const doc = document.documentElement;
+  const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+  const y = Math.min(maxScroll, Math.max(0, window.scrollY));
   const delta = y - lastScrollY;
   const h = header.offsetHeight || 80;
   header.classList.toggle('is-scrolled', y > 36);
 
   if (header.classList.contains('menu-open') || y <= 16) {
     headerOffset = 0;
-  } else {
+  } else if (maxScroll > h && y >= maxScroll - 24 && delta >= 0) {
+    headerOffset = -h;
+  } else if (Math.abs(delta) > 0.5) {
     headerOffset = Math.max(-h, Math.min(0, headerOffset - delta * 0.65));
   }
 
@@ -598,9 +602,7 @@ function updateHeaderScroll() {
 
   if (REDUCED_MOTION) return;
 
-  const doc = document.documentElement;
-  const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-  const progress = Math.min(1, Math.max(0, y / maxScroll));
+  const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
   header.style.setProperty('--scroll-progress', progress.toFixed(4));
 
   const hero = $('.hero', mainEl);
