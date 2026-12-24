@@ -1523,15 +1523,63 @@ a.game-card:hover {
     grid-template-columns: 1fr;
   }
 
+  .hero-grid {
+    min-height: auto;
+    gap: 0;
+  }
+
+  .hero-copy {
+    padding: 5.75rem 0 2rem;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
   .hero-stage {
-    min-height: 460px;
+    min-height: auto;
     margin-left: -2rem;
     margin-right: -2rem;
-    padding-right: 0;
+    padding: 1.5rem 2rem 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    background: linear-gradient(
+      125deg,
+      var(--sky) 0 46%,
+      var(--slate-blue) 46% 48.5%,
+      var(--ranger-gold) 48.5% 49.5%,
+      var(--midnight) 49.5% 100%
+    );
+  }
+
+  .mascot-bubble {
+    position: relative;
+    top: auto;
+    right: auto;
+    max-width: min(92%, 340px);
+    width: fit-content;
+    margin: 0 auto;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+    overflow: hidden;
+    text-align: center;
+    transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.3s ease, margin-bottom 0.3s ease, padding 0.3s ease;
+  }
+
+  .mascot-bubble.is-open {
+    max-height: 180px;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-width: 1px;
+    border-left-width: 3px;
   }
 
   .mascot-btn {
     left: 0;
+    width: min(380px, 90%);
+    margin: 0 auto;
+    transform: none !important;
   }
 
   body.is-home .site-header:not(.is-scrolled):not(.menu-open) .burger span {
@@ -1558,9 +1606,23 @@ a.game-card:hover {
     padding: 0 1.25rem;
   }
 
+  .hero-copy {
+    padding: 5.5rem 0 1.5rem;
+  }
+
   .hero-stage {
     margin-left: -1.25rem;
     margin-right: -1.25rem;
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .mascot-btn {
+    width: min(310px, 86%);
+  }
+
+  .mascot-bubble {
+    font-size: 0.8125rem;
+    max-width: 100%;
   }
 
   .header-inner {
