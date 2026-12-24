@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyle Entertainment | Worlds forged from raw imagination.</title>
+<meta name="description" content="Hyle Entertainment is an independent game studio. Every great world begins as raw matter — and a spark worth following.">
+<meta property="og:title" content="Hyle Entertainment">
+<meta property="og:description" content="Worlds forged from raw imagination.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="assets/hyle-cat-mascot.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="site-header">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="container header-inner">
+    <a class="brand" href="#/" aria-label="Hyle Entertainment, home">
+      <img src="assets/hyle-wordmark-dark.webp" width="130" height="39" alt="Hyle custom wordmark">
+    </a>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+      <a href="#/">Home</a>
+      <a href="#/games">Games</a>
+      <a href="#/about">About</a>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<div id="nav-drawer" class="nav-drawer" aria-hidden="true">
+  <div class="nav-drawer-backdrop" data-drawer-close></div>
+  <nav class="nav-drawer-panel" aria-label="Site navigation">
+    <a href="#/">Home</a>
+    <a href="#/games">Games</a>
+    <a href="#/about">About</a>
+    <a href="#/news">News</a>
+    <a href="#/community">Community</a>
+    <a class="nav-drawer-cta" href="#/contact">Let’s talk <span aria-hidden="true">↗</span></a>
+  </nav>
+</div>
+
+<main id="main-content" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="#/" aria-label="Hyle Entertainment, home">
+          <img src="assets/hyle-wordmark-dark.webp" width="150" height="45" alt="Hyle">
+        </a>
+        <p class="footer-tagline">Worlds forged from raw imagination.</p>
+        <p class="footer-matter">HYLĒ / RAW MATTER</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">EXPLORE</p>
+        <ul>
+          <li><a href="#/games">Games</a></li>
+          <li><a href="#/about">About Hyle</a></li>
+          <li><a href="#/news">News &amp; devlog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">STAY IN TOUCH</p>
+        <ul>
+          <li><a href="#/community">Community</a></li>
+          <li><a href="#/contact">Contact</a></li>
+          <li><a href="mailto:hello@example.com">hello@[domain]</a></li>
+          <li><a href="mailto:press@example.com">press@[domain]</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">SMALL PRINT</p>
+        <ul>
+          <li><a href="#/legal/privacy">Privacy</a></li>
+          <li><a href="#/legal/terms">Terms</a></li>
+          <li><a href="#/legal/cookies">Cookies</a></li>
+          <li><span class="footer-muted">[City, country]</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="yr"></span> Hyle Entertainment</span>
+      <span>Worlds forged from raw imagination.</span>
+      <a href="#/">Back to the beginning <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scroll-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+    <path d="M10 15V5m0 0-4.5 4.5M10 5l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>
