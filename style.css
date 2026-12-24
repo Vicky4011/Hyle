@@ -695,7 +695,14 @@ body.is-home .site-header.menu-open .burger span,
   align-items: flex-end;
   justify-content: center;
   width: min(590px, 100%);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mascot-btn:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .mascot-btn:hover {
