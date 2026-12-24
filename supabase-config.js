@@ -30,8 +30,6 @@ window.DEFAULT_SITE_CONFIG = {
     location: '[City, country]',
     generalEmail: 'hello@[domain]',
     generalEmailHref: 'hello@example.com',
-    pressEmail: 'press@[domain]',
-    pressEmailHref: 'press@example.com',
     wordmarkUrl: 'assets/hyle-wordmark-dark.webp',
     footerLogoUrl: 'assets/hyle-wordmark-dark.webp',
     footerBackLabel: 'Back to the beginning'

@@ -117,8 +117,6 @@
           ${textField('Location', 'brand.location')}
           ${textField('General email (display)', 'brand.generalEmail')}
           ${textField('General email (mailto)', 'brand.generalEmailHref')}
-          ${textField('Press email (display)', 'brand.pressEmail')}
-          ${textField('Press email (mailto)', 'brand.pressEmailHref')}
           ${textField('Footer back-to-top link text', 'brand.footerBackLabel', true)}
           ${imageField('Header wordmark image', 'brand.wordmarkUrl')}
           ${imageField('Footer logo image', 'brand.footerLogoUrl')}

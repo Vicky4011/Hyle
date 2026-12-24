@@ -54,10 +54,6 @@ function applyGlobalBrandAndTheme() {
     mailLinks[0].href = `mailto:${brand.generalEmailHref || brand.generalEmail}`;
     mailLinks[0].textContent = brand.generalEmail;
   }
-  if (mailLinks[1]) {
-    mailLinks[1].href = `mailto:${brand.pressEmailHref || brand.pressEmail}`;
-    mailLinks[1].textContent = brand.pressEmail;
-  }
 
   const locEl = $('.footer-muted');
   if (locEl) locEl.textContent = brand.location;
@@ -412,7 +408,6 @@ ${pageBanner(c.pageEyebrow, c.pageTitle, c.pageSub)}
       <p class="eyebrow">${esc(c.channelsEyebrow)}</p>
       <table class="info-table">
         <tr><th>General</th><td>${esc(b.generalEmail)}</td></tr>
-        <tr><th>Press</th><td>${esc(b.pressEmail)}</td></tr>
         <tr><th>Location</th><td>${esc(b.location)}</td></tr>
       </table>
     </div>
