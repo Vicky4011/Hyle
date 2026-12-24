@@ -515,9 +515,31 @@ function setupMascot() {
   });
 }
 
+function getCurrentRoutePath() {
+  const params = new URLSearchParams(location.search);
+  const pageParam = params.get('page');
+  if (pageParam) return pageParam.replace(/^\/+|\/+$/g, '');
+  if (location.hash && location.hash.startsWith('#/')) {
+    const clean = location.hash.replace(/^#\/?/, '').replace(/\/+$/, '');
+    const nextUrl = clean ? `${location.pathname}?page=${encodeURIComponent(clean)}` : location.pathname;
+    history.replaceState({ route: clean }, '', nextUrl);
+    return clean;
+  }
+  return '';
+}
+
+function navigateTo(route) {
+  const clean = String(route || '').replace(/^#\/?/, '').replace(/^\/+|\/+$/g, '');
+  const nextUrl = clean ? `${location.pathname}?page=${encodeURIComponent(clean)}` : location.pathname;
+  if (location.pathname + location.search + location.hash !== nextUrl) {
+    history.pushState({ route: clean }, '', nextUrl);
+  }
+  render();
+}
+
 function resolveRoute() {
-  const hash = location.hash || '#/';
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const route = getCurrentRoutePath();
+  const parts = route.split('/').filter(Boolean);
   const [section = '', sub = ''] = parts;
   const s = SITE.brand.titleSuffix || 'Hyle Entertainment';
 
@@ -639,6 +661,7 @@ function render() {
   }, REDUCED_MOTION ? 0 : 140);
 }
 
+addEventListener('popstate', render);
 addEventListener('hashchange', render);
 addEventListener('scroll', scheduleScrollUpdate, { passive: true });
 addEventListener('resize', scheduleScrollUpdate, { passive: true });
@@ -651,6 +674,13 @@ $('.burger')?.addEventListener('click', () => {
 });
 
 document.addEventListener('click', e => {
+  const routeLink = e.target.closest('a[href^="#/"]');
+  if (routeLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    setDrawerOpen(false);
+    navigateTo(routeLink.getAttribute('href'));
+    return;
+  }
   if (e.target.closest('[data-drawer-close]') || e.target.closest('#nav-drawer a')) {
     setDrawerOpen(false);
   }
