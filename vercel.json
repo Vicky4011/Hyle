@@ -1,0 +1,7 @@
+{
+  "buildCommand": "node build-config.js",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" }
+  ]
+}
