@@ -1,0 +1,9 @@
+# Local secrets & credentials — never commit these
+supabase-secrets.js
+.env
+.env.*
+*.local
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
